@@ -1,101 +1,162 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  CheckCircle2,
+  CreditCard,
+  Layers,
+  Lock,
+  Sparkles,
+  Users,
+} from "lucide-react";
 
-export default function Home() {
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { PricingTable } from "@/components/marketing/pricing-table";
+import { SiteFooter } from "@/components/marketing/site-footer";
+import { SiteHeader } from "@/components/marketing/site-header";
+
+const FEATURES = [
+  {
+    icon: Lock,
+    title: "Auth that just works",
+    body: "Email/password and OAuth, session cookies managed by middleware, Row Level Security on every table.",
+  },
+  {
+    icon: Users,
+    title: "Multi-tenant by default",
+    body: "Workspaces, members, and roles baked into Postgres — never leak data between tenants.",
+  },
+  {
+    icon: CreditCard,
+    title: "Stripe billing wired up",
+    body: "Checkout, Customer Portal, and webhooks update plan state so your app gates features correctly.",
+  },
+  {
+    icon: Layers,
+    title: "Typed, end-to-end",
+    body: "Hand-written `Database` types keep Postgres, the server, and the client in sync.",
+  },
+  {
+    icon: Sparkles,
+    title: "Task manager, included",
+    body: "Projects, tasks, priorities, due dates, and status filters — replace it with your own core feature.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Production-ready",
+    body: "Middleware-based route protection, server actions, Vercel-ready — ship in an afternoon.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="flex min-h-screen flex-col bg-gradient-to-b from-background via-background to-muted/40">
+      <SiteHeader />
+      <main className="flex-1">
+        <section className="container flex flex-col items-center py-20 text-center md:py-28">
+          <span className="mb-6 inline-flex items-center rounded-full border bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
+            <Sparkles className="mr-2 h-3.5 w-3.5 text-primary" />
+            The productivity SaaS starter you can ship today
+          </span>
+          <h1 className="max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
+            Ship your SaaS in an{" "}
+            <span className="bg-gradient-to-r from-primary to-fuchsia-500 bg-clip-text text-transparent">
+              afternoon
+            </span>
+            , not a quarter.
+          </h1>
+          <p className="mt-6 max-w-2xl text-balance text-base leading-7 text-muted-foreground md:text-lg">
+            AIT Tasks is a complete, opinionated SaaS starter — Next.js,
+            Supabase auth with Row Level Security, multi-tenant workspaces,
+            Stripe subscriptions, and a working task-manager app — so you can
+            focus on your core product.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg">
+              <Link href="/signup">
+                Start building free
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/pricing">See pricing</Link>
+            </Button>
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">
+            No credit card required. Free plan forever.
+          </p>
+        </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+        <section id="features" className="container py-16">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Everything you need to launch
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              The boring-but-critical SaaS plumbing is done. You focus on the
+              part that makes your product distinct.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((feature) => (
+              <Card
+                key={feature.title}
+                className="border-muted-foreground/10 bg-background/60 backdrop-blur"
+              >
+                <CardHeader>
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <feature.icon className="h-5 w-5" />
+                  </div>
+                  <CardTitle>{feature.title}</CardTitle>
+                  <CardDescription>{feature.body}</CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section id="pricing" className="container py-20">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Simple pricing. Grow when you are ready.
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Start free. Upgrade to Pro when your team needs unlimited tasks
+              and teammates.
+            </p>
+          </div>
+          <div className="mt-12">
+            <PricingTable />
+          </div>
+        </section>
+
+        <section className="container py-20">
+          <Card className="overflow-hidden border-primary/20 bg-primary text-primary-foreground">
+            <CardContent className="flex flex-col items-center gap-4 py-12 text-center">
+              <h3 className="text-2xl font-semibold md:text-3xl">
+                Ready to ship your SaaS?
+              </h3>
+              <p className="max-w-xl text-primary-foreground/80">
+                Sign up and you will land in a real multi-tenant dashboard
+                with your own workspace in under ten seconds.
+              </p>
+              <Button asChild size="lg" variant="secondary">
+                <Link href="/signup">
+                  Create your workspace
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
